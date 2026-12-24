@@ -66,6 +66,7 @@ export default function MainPage() {
   const [, , copy, skills, id, label] = areas[area],
     t = testimonials[person];
   const viewer = useRef(null);
+  const [ready, setReady] = useState(false);
   useEffect(() => {
     const target = document.getElementById(window.location.hash.slice(1));
     if (target) target.scrollIntoView();
@@ -90,12 +91,13 @@ export default function MainPage() {
           </h2>
           <div>
             <button
+              disabled={!ready}
               onClick={() => {
                 document.getElementById("projects").scrollIntoView();
                 viewer.current.contentDocument.getElementById("index")?.click();
               }}
             >
-              All projects
+              {ready ? "All projects" : "Loading…"}
             </button>
             <a
               href="/work/"
@@ -115,12 +117,13 @@ export default function MainPage() {
           title="Interactive 3D engineering projects"
           ref={viewer}
           src="/work/?embed=1"
-          onLoad={() =>
+          onLoad={() => {
             viewer.current.contentWindow.applyTheme?.(
               document.documentElement.dataset.theme,
               false,
-            )
-          }
+            );
+            setReady(true);
+          }}
         />
       </section>
       <section className="bound chapter" id="skills">
