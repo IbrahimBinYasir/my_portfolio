@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
-export const cv =
-  "https://drive.google.com/file/d/1F2BC1raR2sM8Yn3sv9hpWoB-mWloePbi/view?usp=sharing";
+export const cv = "/CV_Ibrahim.pdf";
 const palettes = {
   midnight: "#72efda",
   porcelain: "#548aff",

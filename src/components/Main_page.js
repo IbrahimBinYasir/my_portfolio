@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import About from "./About";
 import { testimonials } from "../data";
-import { Mark } from "./Navbar";
+import { Mark, cv } from "./Navbar";
 const areas = [
   [
     "Product design",
@@ -205,6 +205,11 @@ export default function MainPage() {
           >
             Connect on LinkedIn ↗
           </a>
+          <div>
+            <a className="jump" href={cv} download="Ibrahim_Bin_Yasir_CV.pdf">
+              Download CV (PDF)
+            </a>
+          </div>
         </div>
         <form name="test" method="POST" action="/" data-netlify="true">
           <input type="hidden" name="form-name" value="test" />
