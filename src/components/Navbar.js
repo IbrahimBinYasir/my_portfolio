@@ -68,7 +68,7 @@ export default function Navbar() {
           className={open ? "showNav" : ""}
           onClick={() => toggle(false)}
         >
-          <a href="/#projects">3D Lab</a>
+          <a href="/#projects">Work Experience</a>
           <a href="/#skills">Expertise</a>
           <a href="/#testimonials">Testimonials</a>
           <a href="/#contact">Contact</a>

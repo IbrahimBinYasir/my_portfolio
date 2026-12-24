@@ -10,13 +10,13 @@ export default function About() {
         </h1>
         <h2>Mechanical &amp; R&amp;D engineer</h2>
         <p>
-          I work with surgeons and researchers to build medical devices. I turn
-          feedback into CAD models, test prototypes, and investigate hardware
-          failures when a design falls short.
+          I initiated a robotic imaging probe project at VPIX Medical and co-led
+          its design through verification. At KAIST, I developed flexible
+          optical sensors using COMSOL, MEMS fabrication and MATLAB.
         </p>
         <div className="actions">
           <a href="/#projects" className="action">
-            Explore the 3D lab <span>↓</span>
+            Explore my work <span>↓</span>
           </a>
           <a href={cv} target="_blank" rel="noreferrer">
             View CV ↗

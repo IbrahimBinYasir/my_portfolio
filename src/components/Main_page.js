@@ -6,8 +6,8 @@ const areas = [
   [
     "Product design",
     "From surgeon feedback to a surgical probe",
-    "I co-led the Drop-In Robo design, translating surgeon feedback into grip concepts, prototypes and assembly instructions. I also supported verification for the FDA submission.",
-    "CAD · Prototyping · Design transfer",
+    "I initiated Drop-In Robo with surgeons, built alpha prototypes and co-designed the robotic grip. I wrote the assembly procedure, conducted FMEAs and collected verification data for the FDA 510(k) submission.",
+    "Surgical robotics · Design transfer · FMEA · FDA 510(k)",
     "drop-in",
     "Drop-In Robo",
   ],
@@ -22,7 +22,7 @@ const areas = [
   [
     "Precision assembly",
     "Making probe alignment repeatable",
-    "I helped develop printed guides and a centered mass for the Pixection v2.0 scanner. Mean alignment error fell from 578 to 71 µm.",
+    "I simulated the scanner mass in COMSOL and evaluated ten 3D printers to develop alignment guides for Pixection v2.0. Mean alignment error fell from 578 to 71 µm.",
     "COMSOL · Assembly guides · Optical alignment",
     "scanner",
     "Pixection v2.0",
@@ -38,7 +38,7 @@ const areas = [
   [
     "Soft robotics",
     "Testing a wearable wrist robot",
-    "I helped design and test a glove powered by shape-memory alloy springs. We measured torque and range of motion and timed how long people took to put it on.",
+    "I co-designed and tested a wrist-assist glove powered by shape-memory alloy springs. The wearable weighed 151 g and delivered 1.32 N·m of extension torque. I was second author on the published study.",
     "SMA actuators · Prototype testing · Human–robot interaction",
     "wrist",
     "Wrist robot",
@@ -47,7 +47,7 @@ const areas = [
     "Clinical support",
     "Helping teams use the device",
     "I supported clinical trial teams at three hospitals in Pakistan. My work included preparing sites and training staff on device procedures and study documentation.",
-    "Site preparation · Staff training · Technical support",
+    "Clinical operations · Site training · eCRF · Trial Master File",
     "clinical",
     "Clinical trials",
   ],
@@ -66,13 +66,14 @@ export default function MainPage() {
   const [, , copy, skills, id, label] = areas[area],
     t = testimonials[person];
   const viewer = useRef(null);
+  const [ready, setReady] = useState(false);
   useEffect(() => {
     const target = document.getElementById(window.location.hash.slice(1));
     if (target) target.scrollIntoView();
   }, []);
   function go(project) {
     const win = viewer.current.contentWindow;
-    win.location.replace("/lab/?embed=1#" + project);
+    win.location.replace("/work/?embed=1#" + project);
     document.getElementById("projects").scrollIntoView();
   }
   return (
@@ -86,27 +87,28 @@ export default function MainPage() {
         <div className="labBar">
           <h2>
             <Mark />
-            Interactive 3D Lab
+            Work Experience
           </h2>
           <div>
             <button
+              disabled={!ready}
               onClick={() => {
                 document.getElementById("projects").scrollIntoView();
                 viewer.current.contentDocument.getElementById("index")?.click();
               }}
             >
-              All projects
+              {ready ? "All projects" : "Loading…"}
             </button>
             <a
-              href="/lab/"
+              href="/work/"
               target="_blank"
               rel="noreferrer"
               onClick={(e) => {
                 e.currentTarget.href =
-                  "/lab/" + viewer.current.contentWindow.location.hash;
+                  "/work/" + viewer.current.contentWindow.location.hash;
               }}
             >
-              Full lab ↗
+              Expand ↗
             </a>
           </div>
         </div>
@@ -114,13 +116,14 @@ export default function MainPage() {
           id="viewer"
           title="Interactive 3D engineering projects"
           ref={viewer}
-          src="/lab/?embed=1"
-          onLoad={() =>
+          src="/work/?embed=1"
+          onLoad={() => {
             viewer.current.contentWindow.applyTheme?.(
               document.documentElement.dataset.theme,
               false,
-            )
-          }
+            );
+            setReady(true);
+          }}
         />
       </section>
       <section className="bound chapter" id="skills">
