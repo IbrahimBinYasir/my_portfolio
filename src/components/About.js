@@ -8,14 +8,14 @@ export default function About(){
             <div className = "container mx-auto flex px-10 py-20 md:flex-rpw flex-col items-center">
                 <div className = "lg:flex-grow md:w lg:pr-24 md:pr-16 flex flex-col md:items-start mb-16 md:mb-0 items-center text-center">
                     <h1 className = "title-font sm:text-4xl text-3xl mb-4 mx-auto font-medium text white">
-                        *___ An engineer fascinated by Human Robot Inerfaces ___*
+                        Medical Device &amp; Robotics R&amp;D Engineer
                         <br className = "hidden lg:inline-block" />
                     </h1>
                     <div className = "flex justify-around flex-col lg:flex-row">
                         <div className = "flex justify-around flex-wrap">
 
                     <img className = "object-contact object-left-top"
-                         alt = "hero"
+                         alt = "Ibrahim Bin Yasir"
                          src = "./Me.png"
                     >
                     </img>
@@ -33,11 +33,13 @@ export default function About(){
                     </div>
                         </div>
 
-                    <p className = "container px-10 py-10 mx-auto text-center sm:text-left leading-relaxed">
-
-                        Robotics graduate with undergrad in Mechanical Engineering. Proficient in Mechanical Design, Control and Signal Processing (MATLAB/LabView), Prototyping (MEMS), and Programming (Python). My passion has always been to work on new interfaces that improve people's physical and mental health HRI and robotics.
-                        I am always looking to learn and contribute for the purpose betterment of quality of life. In my free time, I like to play soccer, volunteer, hike, and travel ^-^
-                    </p>
+                    <div className="container px-4 sm:px-10 py-10 mx-auto text-center sm:text-left leading-relaxed">
+                        <p>I am Ibrahim Bin Yasir, a mechanical engineer with an M.S. in Robotics from KAIST. I turn feedback from surgeons and researchers into medical devices, from early CAD models and prototypes through verification and clinical support.</p>
+                        <p className="mt-4">In my interactive lab, you can take apart a surgical probe, press a flexible optical sensor and see how I tested the prototypes.</p>
+                        <a href="/lab/" className="inline-flex mt-6 py-3 px-6 rounded bg-gray-900 text-white font-medium hover:bg-green-800">
+                            Explore the 3D Engineering Lab &rarr;
+                        </a>
+                    </div>
                     </div>
 
 
