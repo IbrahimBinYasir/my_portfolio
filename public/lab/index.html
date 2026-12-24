@@ -458,7 +458,22 @@ header .tools{gap:20px}
 #plate video,#plate img{display:block;width:100%;max-height:min(39dvh,405px);object-fit:contain;border-radius:7px}
 #plate figcaption{color:var(--mint);font-weight:600;margin:12px 0 0}
 </style></head>
-<body><div id="shell">
+<body><script>
+if(window!==window.top && new URLSearchParams(location.search).has('embed')){
+ document.documentElement.classList.add('embedded');
+ window.addEventListener('wheel',e=>{
+  if(e.target.id==='canvas'&&!e.ctrlKey&&!document.body.classList.contains('focus'))e.stopPropagation()
+ },{capture:true,passive:true});
+}
+</script><style>
+.embedded #shell{grid-template-rows:1fr auto;min-height:100svh}
+.embedded header{display:none}
+.embedded footer{min-height:66px}
+.embedded #intro{padding-block:16px}
+.embedded body.focus #shell{display:block}
+@media(max-width:900px),(max-aspect-ratio:11/10){.embedded body:not(.project):not(.focus) #stage{order:-1;flex:1 0 auto;height:clamp(310px,51svh,420px)}
+.embedded body:not(.project) footer{display:none}.embedded #intro{padding-block:8px}.embedded #intro #start{margin-top:8px}.embedded #proof,.embedded #promise{display:none}.embedded #pitch{font-size:23px}.embedded #intro small{display:none}}
+</style><div id="shell">
 <header><button id="brand" class="brand"><svg viewBox="0 0 40 40" stroke="currentColor" fill="none" stroke-width="2.4"><path d="M20 2 36 11 36 29 20 38 4 29V11ZM4 11 20 20 36 11M20 20V38M12 7 28 16V25L20 30M12 16V25L20 30"/></svg><span>Ibrahim Bin Yasir<i>Mechanical engineer</i></span></button><div class="tools"><button id="about">About</button>
 <div id="themeWrap"><button id="themeToggle" class="bordered" aria-label="Change theme" aria-expanded="false" aria-controls="palettes"><span>Theme</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 4L6 9 11 4"/></svg></button>
 <div id="palettes" role="group" aria-label="Choose a color theme" hidden><small>Color theme</small>
