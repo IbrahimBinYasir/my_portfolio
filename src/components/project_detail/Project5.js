@@ -79,7 +79,7 @@ export default function Project5(){
                                 <div className="w-full md:w-6/12 rounded overflow-hidden">
                                     <img
                                         className="object-contact object-left-top rounded border-solid border-4 border-steel-200"
-                                        alt="Project 5 main picture"
+                                        alt="Segmented pneumatic finger design"
                                         src={require('./Images/project-5.png')}>
                                     </img>
                                 </div>

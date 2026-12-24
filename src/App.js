@@ -8,7 +8,7 @@ import Projects from "./components/Projects";
 import Skills from "./components/Skills";
 import Testimonials from "./components/Testimonials";
 import ErrorPage from "./components/ErrorPage";
-import Main_page from "./components/Main_page";
+import MainPage from "./components/Main_page";
 
 import P0 from "./components/project_detail/Project0";
 import P1 from "./components/project_detail/Project1";
@@ -28,7 +28,7 @@ export default function App() {
 
       <Router>
           <Routes>
-                  <Route path="/" element={<Main_page />} />
+                  <Route path="/" element={<MainPage />} />
                   <Route path="/about" element={<About />} />
                   <Route path="skills" element={<Skills />} />
                   <Route path="/testimonials" element={<Testimonials />} />
