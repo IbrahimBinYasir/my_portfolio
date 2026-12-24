@@ -1,32 +1,8 @@
 import React from "react";
-import { useState } from "react";
 
 
 export default function Contact(){
-    const [name,setName] = useState("");
-    const [email,setEmail] = useState("");
-    const [message,setMessage] = useState("");
 
-    function encode(data) {
-        return Object.keys(data).map(
-            (key) => encodeURIComponent + "=" + encodeURIComponent(data[key])
-        )
-        .join("&")
-    }
-
-    function handleSubmit(e) {
-        e.preventDefault();
-        fetch("/" ,{
-            method: "POST",
-            headers: { "Content-Type" : "application/x-www-form-urlencoded"},
-            body: encode({ "form-name" :"test", name, email, message })
-        })
-        .then(() => alert("Message sent!"))
-        .catch((error) => alert(error));
-
-    }
-    
-    
     return(
         <section id = "contact" className = "relative"> {/*Offsets are calculated relative to the element’s normal position and the element will act as a position reference for absolutely positioned children. */}
             <div className = "container px-5 py-10 mx-auto flex sm:flex-nowrap flex-wrap"> {/*flex no wrap means that tings will overflow out the screen and flex wrap will mean things will go to newline at container overflow*/}
@@ -57,7 +33,7 @@ export default function Contact(){
                             <h2 className = "title-font font-semibold text-white tracking-widest text-xs">
                                 EMAIL
                             </h2>
-                            <a className="text-indigo-400 leading-relaxed">
+                            <a href="mailto:ibrahimbinyasir@kaist.ac.kr" className="text-indigo-400 leading-relaxed">
                                 ibrahimbinyasir@kaist.ac.kr
                             </a>
                             <h2 className="title-font font-semibold text-white tracking-widest text-xs mt-4">
@@ -73,8 +49,6 @@ export default function Contact(){
                 <form
                 name = "test"
                 method = "POST"
-                //onSubmit = {handleSubmit}
-                onSubmit = "submit"
                 data-netlify="true"
                 className = "lg:w-1/3 md:w-1/2 flex flex-col md:ml-auto w-full md:py-8 mt-8 md:mt-0"
                 >
@@ -95,7 +69,6 @@ export default function Contact(){
                         id="name"
                         name="name"
                         className="w-full bg-gray-800 rounded border border-gray-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-900 text-base outline-none text-gray-100 py-1 px-3 leading-8 transition-colors duration-200 ease-in-out"
-                        onChange = {(e) => setName(e.target.value)}
                         />
                     </div>
                     <div className="relative mb-4">
@@ -107,7 +80,6 @@ export default function Contact(){
                         id="email"
                         name="email"
                         className="w-full bg-gray-800 rounded border border-gray-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-900 text-base outline-none text-gray-100 py-1 px-3 leading-8 transition-colors duration-200 ease-in-out"
-                        onChange={(e) => setEmail(e.target.value)}
                         />
                     </div>
                     <div className="relative mb-4">
@@ -120,7 +92,6 @@ export default function Contact(){
                         id="message"
                         name="message"
                         className="w-full bg-gray-800 rounded border border-gray-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-900 h-32 text-base outline-none text-gray-100 py-1 px-3 resize-none leading-6 transition-colors duration-200 ease-in-out"
-                        onChange={(e) => setMessage(e.target.value)}
                         />
                     </div>
                     <button

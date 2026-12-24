@@ -30,7 +30,7 @@ export default function Project3(){
                             <div className="flex flex-col md:flex-row">
                                 <div className="w-full md:w-6/12 rounded overflow-hidden">
                    <img className = "object-contact object-left-top rounded border-solid border-4 border-steel-200"
-                         alt = "Project 3 main picture"
+                         alt = "Fingertip actuator and flexible sensor"
                          src={ require('./Images/project3.png') }>
                     </img>
                                 </div>

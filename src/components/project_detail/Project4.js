@@ -33,7 +33,7 @@ export default function Project4() {
                                 <div className="w-full md:w-6/12 rounded overflow-hidden">
                                     <img
                                         className="object-contact object-left-top rounded border-solid border-4 border-steel-200"
-                                        alt="Project 4 main picture"
+                                        alt="Shape-memory alloy spring control system"
                                         src={require('./Images/p4(a).gif')}>
                                     </img>
                                 </div>
@@ -115,10 +115,7 @@ export default function Project4() {
                                     </h2>
                                     <p className="leading-normal pt-2 text-gray-800 list-disc">
                                         <li>
-                                            Along with my colleague Chris Fugl, (who made most of the network)
-                                            <a className="leading-normal  hover:underline text-center text-blue-600"
-                                               href=""> Link, </a>
-                                            we defined the RL algorithm to be Soft Actor Critic where the value function is defined using the Q-function, and α is a trainable parameter rather than a hyperparameter.
+                                            Along with my colleague Chris Fugl, (who made most of the network), we defined the RL algorithm to be Soft Actor Critic where the value function is defined using the Q-function, and α is a trainable parameter rather than a hyperparameter.
                                         </li>
                                         <li>
                                             The simplified workflow can be seen in the image.
